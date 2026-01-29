@@ -71,7 +71,7 @@ export default function AdvancedCharts() {
                 onClick={() => setActiveMetric(metric)}
                 className={`px-4 py-2 rounded-lg font-medium text-sm transition-all ${
                   activeMetric === metric
-                    ? 'bg-primary-500 text-white shadow-lg'
+                    ? 'bg-sky-500 text-white shadow-lg'
                     : 'bg-gray-100 dark:bg-slate-700/50 text-gray-700 dark:text-gray-300'
                 }`}
               >
