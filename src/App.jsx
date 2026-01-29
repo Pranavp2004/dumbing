@@ -1,132 +1,235 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { ThemeProvider } from './context/ThemeContext'
-import ThemeSwitcher from './components/ThemeSwitcher'
+import Header from './components/Header'
+import StatsDashboard from './components/StatsDashboard'
+import AdvancedCharts from './components/AdvancedCharts'
+import AlertsManager from './components/AlertsManager'
+import RealtimeStatus from './components/RealtimeStatus'
 import VideoPlayer from './components/VideoPlayer'
 import SnapshotGallery from './components/SnapshotGallery'
-import DataViewer from './components/DataViewer'
 
 function AppContent() {
-  const [activeTab, setActiveTab] = useState('overview')
+  const [activeTab, setActiveTab] = useState('dashboard')
 
   const tabs = [
-    { id: 'overview', label: 'Overview', icon: '📊' },
-    { id: 'video', label: 'Video', icon: '🎥' },
-    { id: 'snapshots', label: 'Snapshots', icon: '📸' },
-    { id: 'data', label: 'Data & Analytics', icon: '📈' }
+    { id: 'dashboard', label: 'Dashboard', icon: '📊' },
+    { id: 'analytics', label: 'Advanced Analytics', icon: '📈' },
+    { id: 'alerts', label: 'Alerts Manager', icon: '🚨' },
+    { id: 'video', label: 'Video Analysis', icon: '🎥' },
+    { id: 'snapshots', label: 'Snapshots', icon: '📸' }
   ]
 
+  const tabVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0 },
+    exit: { opacity: 0, y: -20 }
+  }
+
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-slate-900 transition-colors duration-300">
+    <div className="min-h-screen bg-gradient-to-br from-neutral-light via-gray-50 to-blue-50 dark:from-neutral-dark dark:via-slate-900 dark:to-slate-800 transition-colors duration-300">
       {/* Header */}
-      <header className="bg-white dark:bg-slate-800 shadow-md sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <motion.div
-                initial={{ rotate: 0 }}
-                animate={{ rotate: 360 }}
-                transition={{ duration: 1, ease: "easeInOut" }}
-                className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center text-white text-xl font-bold"
-              >
-                WS
-              </motion.div>
-              <div>
-                <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">
-                  Waste Surveillance
-                </h1>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  AI-Powered Monitoring Dashboard
-                </p>
-              </div>
-            </div>
-            
-            <div className="flex items-center gap-4">
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="hidden md:flex items-center gap-2 px-4 py-2 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 rounded-lg"
-              >
-                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-                <span className="text-sm font-medium">System Active</span>
-              </motion.div>
-              
-              <ThemeSwitcher />
-            </div>
-          </div>
-        </div>
-      </header>
+      <Header />
 
       {/* Navigation Tabs */}
-      <nav className="bg-white dark:bg-slate-800 border-b border-gray-200 dark:border-slate-700">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex gap-1 overflow-x-auto">
+      <nav className="sticky top-20 z-40 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border-b border-gray-100 dark:border-slate-800">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex gap-1 overflow-x-auto scrollbar-hide">
             {tabs.map((tab) => (
-              <button
+              <motion.button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative px-6 py-4 text-sm font-medium whitespace-nowrap transition-colors ${
+                className={`relative px-4 py-4 text-sm font-semibold whitespace-nowrap transition-all ${
                   activeTab === tab.id
-                    ? 'text-blue-600 dark:text-blue-400'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
+                    ? 'text-primary-600 dark:text-primary-400'
+                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
                 }`}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
                 <span className="mr-2">{tab.icon}</span>
                 {tab.label}
                 {activeTab === tab.id && (
                   <motion.div
                     layoutId="activeTab"
-                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 dark:bg-blue-400"
+                    className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-500 to-accent-pink rounded-t-full"
                     transition={{ type: 'spring', stiffness: 500, damping: 30 }}
                   />
                 )}
-              </button>
+              </motion.button>
             ))}
           </div>
         </div>
       </nav>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <motion.div
-          key={activeTab}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.3 }}
-        >
-          {activeTab === 'overview' && (
-            <div className="space-y-6">
-              <VideoPlayer />
-              <DataViewer />
-            </div>
-          )}
-          
-          {activeTab === 'video' && <VideoPlayer />}
-          
-          {activeTab === 'snapshots' && <SnapshotGallery />}
-          
-          {activeTab === 'data' && <DataViewer />}
-        </motion.div>
+      <main className="max-w-7xl mx-auto px-6 py-8">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            variants={tabVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            transition={{ duration: 0.4 }}
+            className="space-y-8"
+          >
+            {/* Dashboard Tab */}
+            {activeTab === 'dashboard' && (
+              <div className="space-y-8">
+                <motion.div
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+                    Welcome Back
+                  </h2>
+                  <p className="text-gray-600 dark:text-gray-400">
+                    Real-time monitoring dashboard with AI-powered detection analytics
+                  </p>
+                </motion.div>
+
+                {/* Real-time Status */}
+                <RealtimeStatus />
+
+                {/* Stats Dashboard */}
+                <div>
+                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+                    Key Performance Indicators
+                  </h3>
+                  <StatsDashboard />
+                </div>
+
+                {/* Video Player */}
+                <VideoPlayer />
+              </div>
+            )}
+
+            {/* Analytics Tab */}
+            {activeTab === 'analytics' && (
+              <div className="space-y-8">
+                <motion.div
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+                    Advanced Analytics
+                  </h2>
+                  <p className="text-gray-600 dark:text-gray-400">
+                    Deep insights into detection patterns and system performance
+                  </p>
+                </motion.div>
+
+                <AdvancedCharts />
+              </div>
+            )}
+
+            {/* Alerts Tab */}
+            {activeTab === 'alerts' && (
+              <div className="space-y-8">
+                <motion.div
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+                    Alert Management
+                  </h2>
+                  <p className="text-gray-600 dark:text-gray-400">
+                    Monitor and manage all detection alerts with advanced filtering
+                  </p>
+                </motion.div>
+
+                <AlertsManager />
+              </div>
+            )}
+
+            {/* Video Tab */}
+            {activeTab === 'video' && (
+              <div className="space-y-8">
+                <motion.div
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+                    Video Analysis
+                  </h2>
+                  <p className="text-gray-600 dark:text-gray-400">
+                    Watch and analyze processed video with detection overlays
+                  </p>
+                </motion.div>
+
+                <VideoPlayer />
+              </div>
+            )}
+
+            {/* Snapshots Tab */}
+            {activeTab === 'snapshots' && (
+              <div className="space-y-8">
+                <motion.div
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+                    Detection Snapshots
+                  </h2>
+                  <p className="text-gray-600 dark:text-gray-400">
+                    Browse captured frames from all detection events
+                  </p>
+                </motion.div>
+
+                <SnapshotGallery />
+              </div>
+            )}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       {/* Footer */}
-      <footer className="bg-white dark:bg-slate-800 border-t border-gray-200 dark:border-slate-700 mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-gray-600 dark:text-gray-400">
-              © 2024 Waste Surveillance System. Powered by AI Detection Technology.
-            </p>
-            <div className="flex gap-4">
-              <button className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200">
-                Documentation
-              </button>
-              <button className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200">
-                API
-              </button>
-              <button className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200">
-                Settings
-              </button>
+      <footer className="border-t border-gray-100 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm mt-16">
+        <div className="max-w-7xl mx-auto px-6 py-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <h4 className="font-semibold text-gray-900 dark:text-white mb-4">Product</h4>
+              <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                <li><a href="#" className="hover:text-primary-600 dark:hover:text-primary-400">Dashboard</a></li>
+                <li><a href="#" className="hover:text-primary-600 dark:hover:text-primary-400">Analytics</a></li>
+                <li><a href="#" className="hover:text-primary-600 dark:hover:text-primary-400">API</a></li>
+              </ul>
             </div>
+            <div>
+              <h4 className="font-semibold text-gray-900 dark:text-white mb-4">Resources</h4>
+              <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                <li><a href="#" className="hover:text-primary-600 dark:hover:text-primary-400">Documentation</a></li>
+                <li><a href="#" className="hover:text-primary-600 dark:hover:text-primary-400">Guides</a></li>
+                <li><a href="#" className="hover:text-primary-600 dark:hover:text-primary-400">Support</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-gray-900 dark:text-white mb-4">Company</h4>
+              <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                <li><a href="#" className="hover:text-primary-600 dark:hover:text-primary-400">About</a></li>
+                <li><a href="#" className="hover:text-primary-600 dark:hover:text-primary-400">Privacy</a></li>
+                <li><a href="#" className="hover:text-primary-600 dark:hover:text-primary-400">Terms</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-gray-900 dark:text-white mb-4">Status</h4>
+              <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+                  All Systems Operational
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="border-t border-gray-100 dark:border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-sm text-gray-600 dark:text-gray-400">
+              © 2024 Waste Surveillance System. All rights reserved.
+            </p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">
+              Built with advanced AI technology for comprehensive monitoring
+            </p>
           </div>
         </div>
       </footer>
