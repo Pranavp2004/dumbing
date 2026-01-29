@@ -13,7 +13,7 @@ export default function Header() {
             className="flex items-center gap-4"
           >
             <motion.div
-              className="relative w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-accent-purple shadow-lg flex items-center justify-center"
+              className="relative w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500 to-purple-600 shadow-lg flex items-center justify-center"
               whileHover={{ rotate: 10, scale: 1.1 }}
             >
               <span className="text-2xl font-bold text-white">WS</span>
@@ -25,7 +25,7 @@ export default function Header() {
             </motion.div>
 
             <div>
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-primary-600 to-accent-purple bg-clip-text text-transparent">
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-sky-600 to-purple-600 bg-clip-text text-transparent">
                 Waste Surveillance
               </h1>
               <p className="text-xs text-gray-500 dark:text-gray-400">
@@ -83,7 +83,7 @@ export default function Header() {
             {/* Profile */}
             <motion.button
               whileHover={{ scale: 1.05 }}
-              className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary-500 to-accent-purple flex items-center justify-center text-white font-bold text-sm"
+              className="w-10 h-10 rounded-lg bg-gradient-to-br from-sky-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm"
             >
               A
             </motion.button>

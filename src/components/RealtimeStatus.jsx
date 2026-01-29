@@ -47,7 +47,7 @@ export default function RealtimeStatus() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: index * 0.1 }}
-          className="card border-l-4 border-primary-500"
+          className="card border-l-4 border-sky-500"
         >
           <div className="flex items-center justify-between">
             <div>
@@ -69,7 +69,7 @@ export default function RealtimeStatus() {
               initial={{ width: 0 }}
               animate={{ width: '100%' }}
               transition={{ duration: 0.6 }}
-              className={`h-full bg-gradient-to-r ${metric.color}`}
+              className="h-full bg-gradient-to-r from-sky-500 to-blue-600"
             />
           </div>
         </motion.div>
