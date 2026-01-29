@@ -55,8 +55,7 @@
 
   .btn-primary {
     @apply px-6 py-2.5 rounded-lg font-semibold transition-all duration-200;
-    @apply bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700;
-    @apply text-white shadow-lg hover:shadow-xl;
+    @apply bg-sky-500 hover:bg-sky-600 text-white shadow-lg hover:shadow-xl;
     @apply active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
@@ -126,7 +125,7 @@
   }
 
   .gradient-text {
-    @apply bg-gradient-to-r from-primary-500 via-accent-purple to-accent-pink;
+    @apply bg-gradient-to-r from-sky-500 via-purple-500 to-pink-500;
     @apply bg-clip-text text-transparent;
   }
 }
