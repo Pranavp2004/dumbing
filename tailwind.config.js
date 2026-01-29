@@ -27,11 +27,6 @@ export default {
           emerald: '#10B981',
           amber: '#F59E0B',
           rose: '#F43F5E',
-        },
-        neutral: {
-          light: '#F8FAFC',
-          DEFAULT: '#1E293B',
-          dark: '#0F172A',
         }
       },
       fontFamily: {
