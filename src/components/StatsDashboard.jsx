@@ -8,7 +8,7 @@ export default function StatsDashboard() {
       value: '2,847',
       change: '+12.5%',
       icon: '📊',
-      color: 'from-primary-500 to-primary-600',
+      color: 'from-sky-500 to-sky-600',
       trend: 'up'
     },
     {
@@ -17,7 +17,7 @@ export default function StatsDashboard() {
       value: '347',
       change: '+8.2%',
       icon: '⚠️',
-      color: 'from-rose-500 to-rose-600',
+      color: 'from-red-500 to-red-600',
       trend: 'up'
     },
     {
@@ -26,7 +26,7 @@ export default function StatsDashboard() {
       value: '99.8%',
       change: '+0.1%',
       icon: '✅',
-      color: 'from-emerald-500 to-emerald-600',
+      color: 'from-green-500 to-green-600',
       trend: 'stable'
     },
     {
@@ -35,7 +35,7 @@ export default function StatsDashboard() {
       value: '145ms',
       change: '-5.3%',
       icon: '⚡',
-      color: 'from-accent-cyan to-primary-500',
+      color: 'from-cyan-500 to-sky-500',
       trend: 'down'
     },
     {
@@ -44,7 +44,7 @@ export default function StatsDashboard() {
       value: '94.2%',
       change: '+2.1%',
       icon: '🎯',
-      color: 'from-accent-purple to-accent-pink',
+      color: 'from-purple-500 to-pink-500',
       trend: 'up'
     },
     {

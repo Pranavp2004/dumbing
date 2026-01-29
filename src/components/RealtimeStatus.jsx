@@ -21,21 +21,21 @@ export default function RealtimeStatus() {
       value: detectionCount.toLocaleString(),
       unit: '/session',
       icon: '📊',
-      color: 'from-primary-500 to-primary-600'
+      color: 'from-sky-500 to-sky-600'
     },
     {
       label: 'Active Alerts',
       value: activeAlerts,
       unit: 'now',
       icon: '⚠️',
-      color: 'from-rose-500 to-rose-600'
+      color: 'from-red-500 to-red-600'
     },
     {
       label: 'Processing FPS',
       value: fps,
       unit: 'fps',
       icon: '⚡',
-      color: 'from-accent-cyan to-primary-500'
+      color: 'from-cyan-500 to-sky-500'
     }
   ]
 
