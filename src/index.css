@@ -78,11 +78,11 @@
   }
 
   .badge-success {
-    @apply badge bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300;
+    @apply badge bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300;
   }
 
   .badge-danger {
-    @apply badge bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300;
+    @apply badge bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300;
   }
 
   .badge-warning {
@@ -90,7 +90,7 @@
   }
 
   .badge-info {
-    @apply badge bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300;
+    @apply badge bg-sky-100 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300;
   }
 
   .stat-card {
