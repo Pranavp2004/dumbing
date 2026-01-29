@@ -90,7 +90,7 @@ export default function StatsDashboard() {
           key={stat.id}
           variants={itemVariants}
           whileHover={{ scale: 1.02, y: -5 }}
-          className="stat-card"
+          className="stat-card relative"
         >
           <div className="flex items-start justify-between">
             <div className="flex-1">
@@ -102,8 +102,8 @@ export default function StatsDashboard() {
                   {stat.value}
                 </h3>
                 <p className={`text-xs font-semibold mt-2 ${
-                  stat.trend === 'up' ? 'text-emerald-600 dark:text-emerald-400' :
-                  stat.trend === 'down' ? 'text-rose-600 dark:text-rose-400' :
+                  stat.trend === 'up' ? 'text-green-600 dark:text-green-400' :
+                  stat.trend === 'down' ? 'text-red-600 dark:text-red-400' :
                   'text-gray-600 dark:text-gray-400'
                 }`}>
                   {stat.trend === 'up' ? '↑ ' : stat.trend === 'down' ? '↓ ' : '→ '}

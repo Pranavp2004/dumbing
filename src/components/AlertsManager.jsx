@@ -237,7 +237,7 @@ export default function AlertsManager() {
                         <div className="flex items-center gap-2">
                           <div className="w-16 h-1.5 bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden">
                             <div
-                              className="h-full bg-gradient-to-r from-primary-500 to-accent-cyan"
+                              className="h-full bg-gradient-to-r from-sky-500 to-cyan-500"
                               style={{ width: `${alert.confidence}%` }}
                             />
                           </div>

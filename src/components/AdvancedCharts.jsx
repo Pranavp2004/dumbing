@@ -196,7 +196,7 @@ export default function AdvancedCharts() {
                     initial={{ width: 0 }}
                     animate={{ width: `${metric.score}%` }}
                     transition={{ duration: 1, delay: 0.3 + index * 0.1 }}
-                    className="absolute h-full bg-gradient-to-r from-accent-cyan to-accent-emerald rounded-full"
+                    className="absolute h-full bg-gradient-to-r from-cyan-500 to-emerald-500 rounded-full"
                   />
                 </div>
                 <p className="text-xs text-gray-500 dark:text-gray-400">
@@ -261,7 +261,7 @@ export default function AdvancedCharts() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: index * 0.1 }}
-            className="stat-card border-l-4 border-primary-500"
+            className="stat-card border-l-4 border-sky-500"
           >
             <p className="text-3xl mb-2">{stat.icon}</p>
             <p className="text-xs text-gray-500 dark:text-gray-400">
