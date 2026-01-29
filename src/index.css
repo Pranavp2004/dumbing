@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply transition-colors duration-300;
+  }
+
+  body {
+    @apply bg-gray-50 dark:bg-slate-900 text-gray-900 dark:text-gray-50;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, sans-serif;
+    @apply font-bold tracking-tight;
+  }
+
+  h1 {
+    @apply text-4xl;
+  }
+
+  h2 {
+    @apply text-3xl;
+  }
+
+  h3 {
+    @apply text-xl;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl p-6 transition-all duration-300;
+    @apply bg-white dark:bg-slate-800/50;
+    @apply border border-gray-100 dark:border-slate-700/50;
+    @apply shadow-sm dark:shadow-xl;
+    @apply backdrop-blur-sm;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-lg dark:hover:shadow-2xl hover:border-sky-300 dark:hover:border-sky-700;
+    @apply cursor-pointer;
+  }
+
+  .glass-card {
+    @apply rounded-2xl p-6 transition-all duration-300;
+    @apply bg-white/10 dark:bg-white/5;
+    @apply border border-white/20 dark:border-white/10;
+    @apply shadow-glass backdrop-blur-lg;
+  }
+
+  .btn-primary {
+    @apply px-6 py-2.5 rounded-lg font-semibold transition-all duration-200;
+    @apply bg-sky-500 hover:bg-sky-600 text-white shadow-lg hover:shadow-xl;
+    @apply active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-2.5 rounded-lg font-semibold transition-all duration-200;
+    @apply bg-gray-100 hover:bg-gray-200 dark:bg-slate-700/50 dark:hover:bg-slate-700;
+    @apply text-gray-900 dark:text-gray-100;
+    @apply border border-gray-200 dark:border-slate-600/50;
+    @apply active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply px-6 py-2.5 rounded-lg font-semibold transition-all duration-200;
+    @apply text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700/30;
+    @apply active:scale-95;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .badge-success {
+    @apply badge bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300;
+  }
+
+  .badge-danger {
+    @apply badge bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300;
+  }
+
+  .badge-warning {
+    @apply badge bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300;
+  }
+
+  .badge-info {
+    @apply badge bg-sky-100 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300;
+  }
+
+  .stat-card {
+    @apply card p-6;
+    @apply bg-gradient-to-br from-white to-gray-50 dark:from-slate-800/80 dark:to-slate-800/40;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-lg;
+    @apply bg-white dark:bg-slate-700/50;
+    @apply border border-gray-200 dark:border-slate-600;
+    @apply text-gray-900 dark:text-gray-100;
+    @apply placeholder-gray-400 dark:placeholder-gray-500;
+    @apply focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent;
+    @apply transition-all duration-200;
+  }
+
+  .table-head {
+    @apply px-6 py-3 text-left text-sm font-semibold;
+    @apply text-gray-700 dark:text-gray-300;
+    @apply bg-gray-50 dark:bg-slate-700/30;
+  }
+
+  .table-cell {
+    @apply px-6 py-4 text-sm;
+    @apply text-gray-700 dark:text-gray-300;
+    @apply border-b border-gray-100 dark:border-slate-700/50;
+  }
+
+  .table-row-hover {
+    @apply hover:bg-gray-50 dark:hover:bg-slate-700/30 transition-colors;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-sky-500 via-purple-500 to-pink-500;
+    @apply bg-clip-text text-transparent;
+  }
+}
