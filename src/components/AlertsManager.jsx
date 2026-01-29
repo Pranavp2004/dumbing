@@ -178,7 +178,7 @@ export default function AlertsManager() {
 
         <motion.div
           whileHover={{ scale: 1.02 }}
-          className="stat-card text-center border-l-4 border-primary-500"
+          className="stat-card text-center border-l-4 border-sky-500"
         >
           <p className="text-sm text-gray-600 dark:text-gray-400 uppercase tracking-wide">Avg Confidence</p>
           <p className="text-3xl font-bold text-primary-600 dark:text-primary-400 mt-2">

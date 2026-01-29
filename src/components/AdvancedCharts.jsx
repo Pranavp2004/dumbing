@@ -187,7 +187,7 @@ export default function AdvancedCharts() {
                   <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
                     {metric.metric}
                   </span>
-                  <span className="text-sm font-bold text-primary-500">
+                  <span className="text-sm font-bold text-sky-500">
                     {metric.score.toFixed(1)}%
                   </span>
                 </div>

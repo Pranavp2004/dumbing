@@ -18,7 +18,7 @@ export default function Header() {
             >
               <span className="text-2xl font-bold text-white">WS</span>
               <motion.div
-                className="absolute inset-0 rounded-xl bg-primary-500/20"
+                className="absolute inset-0 rounded-xl bg-sky-500/20"
                 animate={{ scale: [1, 1.2, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
               />

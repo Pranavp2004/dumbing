@@ -53,7 +53,7 @@ export default function StatsDashboard() {
       value: '12',
       change: 'All Online',
       icon: '📹',
-      color: 'from-accent-amber to-rose-500',
+      color: 'from-amber-500 to-red-500',
       trend: 'stable'
     }
   ]
